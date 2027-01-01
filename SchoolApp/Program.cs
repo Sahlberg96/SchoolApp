@@ -63,17 +63,18 @@ namespace SchoolApp
 
         public static void ShowStudents(SchoolDBContext context)
         {
-            var students = context.Students.ToList();
+            var students = context.Students.Include(s => s.CourseRegistrations).ThenInclude(c => c.Course).Include(s => s.CourseRegistrations).ThenInclude(c => c.Status).ToList();
 
             Console.WriteLine("Elev Menyn");
             Console.WriteLine("1. Sortera på förnamn");
             Console.WriteLine("2. Sortera på efternamn");
+           
 
             var sortInput = Console.ReadLine();
 
             if (sortInput != "1" && sortInput != "2")
             {
-                Console.WriteLine("Ogiltigt val! välj mellan 1 och 2");
+                Console.WriteLine("Ogiltigt val! välj mellan 1 och 2 ");
                 return;
             }
 
@@ -95,7 +96,7 @@ namespace SchoolApp
                            students = students.OrderByDescending(s => s.FirstName).ToList();
                             break;
                         default:
-                            Console.WriteLine("error alternativet finns inte");
+                            Console.WriteLine("Error alternativet finns inte");
                             return;
                     }
                     break;
@@ -126,7 +127,27 @@ namespace SchoolApp
             {
                 Console.WriteLine($"{student.FirstName} {student.LastName}");
 
+                if (!student.CourseRegistrations.Any())
+                {
+                    Console.WriteLine("Inga registrerade kurser.");
+                    continue;
+                }
+
+                foreach (var course in student.CourseRegistrations)
+                {
+                    if (course.Course == null || course.Status == null)
+                    {
+                        Console.WriteLine("Kurs eller status saknas!");
+                        continue;
+                    }
+
+                    Console.WriteLine($"Kurs: {course.Course.CourseName}");
+                    Console.WriteLine($"Status: {course.Status.StatusName}");
+                }
+
+                Console.WriteLine();
             }
+        
             Console.WriteLine();
             Console.WriteLine("tryck enter för att gå vidare");
             Console.ReadLine();
