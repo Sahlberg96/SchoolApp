@@ -8,48 +8,7 @@ namespace SchoolApp
     {
         static void Main(string[] args)
         {
-            //using SchoolDBContext context = new SchoolDBContext();
-
-            //var studentList = context.Students.ToList();
-
-
-            //foreach (var student in studentList)
-            //{
-            //    Console.WriteLine(student.FirstName);
-            //}
-            //Console.WriteLine("----------------");
-
-            //Console.WriteLine("välj mellan talen 1 - 3");
-            //var input = Console.ReadLine();
-
-            //switch (input)
-            //{
-            //    case "1":
-            //        foreach (var studentClass in studentList.Where(c => c.ClassId == 1))
-            //        {
-            //            Console.WriteLine($"{studentClass.FirstName} {studentClass.LastName}");
-            //        }
-            //        break;
-            //    case "2":
-            //        foreach (var studentClass in studentList.Where(c => c.ClassId == 2))
-            //        {
-            //            Console.WriteLine($"{studentClass.FirstName} {studentClass.LastName}");
-            //        }
-            //        break;
-
-            //}
-
-            //var student1 = new Student()
-            //{
-            //    FirstName = "Joakim",
-            //    LastName = "Hillman",
-            //    PersonalNumber = "19930204",
-            //    ClassId = 3
-            //};
-
-            //context.Students.Add(student1);
-
-            //context.SaveChanges();
+           
 
             Console.WriteLine("Välkommen till skolan!");
             Console.WriteLine("välj mellan alternativen på listan");
