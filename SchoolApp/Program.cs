@@ -8,51 +8,10 @@ namespace SchoolApp
     {
         static void Main(string[] args)
         {
-            //using SchoolDBContext context = new SchoolDBContext();
-
-            //var studentList = context.Students.ToList();
-
-
-            //foreach (var student in studentList)
-            //{
-            //    Console.WriteLine(student.FirstName);
-            //}
-            //Console.WriteLine("----------------");
-
-            //Console.WriteLine("välj mellan talen 1 - 3");
-            //var input = Console.ReadLine();
-
-            //switch (input)
-            //{
-            //    case "1":
-            //        foreach (var studentClass in studentList.Where(c => c.ClassId == 1))
-            //        {
-            //            Console.WriteLine($"{studentClass.FirstName} {studentClass.LastName}");
-            //        }
-            //        break;
-            //    case "2":
-            //        foreach (var studentClass in studentList.Where(c => c.ClassId == 2))
-            //        {
-            //            Console.WriteLine($"{studentClass.FirstName} {studentClass.LastName}");
-            //        }
-            //        break;
-
-            //}
-
-            //var student1 = new Student()
-            //{
-            //    FirstName = "Joakim",
-            //    LastName = "Hillman",
-            //    PersonalNumber = "19930204",
-            //    ClassId = 3
-            //};
-
-            //context.Students.Add(student1);
-
-            //context.SaveChanges();
+            
 
             Console.WriteLine("Välkommen till skolan!");
-            Console.WriteLine("välj mellan alternativen på listan");
+            Console.WriteLine("Välj mellan alternativen på listan");
             bool isRunning = true;
             while (isRunning)
             {
@@ -63,7 +22,8 @@ namespace SchoolApp
                 Console.WriteLine("3. Visa klasser");
                 Console.WriteLine("4. Se alla i personalen");
                 Console.WriteLine("5. Lägg till ny personal");
-                Console.WriteLine("6. Avsluta");
+                Console.WriteLine("6. Allämn skol info");
+                Console.WriteLine("7. Avsluta");
                 Console.WriteLine();
                 Console.Write("Tryck in siffra sen Enter: ");
 
@@ -87,6 +47,9 @@ namespace SchoolApp
                         AddStaff(context);
                         break;
                     case "6":
+                        SchoolInfo(context);
+                        break;
+                    case "7":
                         Console.WriteLine("Hej då tack för din tid!");
                         isRunning = false;
                         break;
@@ -281,6 +244,8 @@ namespace SchoolApp
             Console.WriteLine("2. Visa alla lärare");
             Console.WriteLine("3. Visa alla admin");
             Console.WriteLine("4. Vår Rektor");
+            Console.WriteLine("5. Avdelnings info");
+            
 
             var input = Console.ReadLine();
 
@@ -296,6 +261,9 @@ namespace SchoolApp
                     break;
                 case "4":
                     staffList = staffList.Where(p => p.PositionId == 2).ToList();
+                    break;
+                case "5":
+                    staffList = staffList.Where(p => p.PositionId == 1).ToList();
                     break;
                 default:
                     Console.WriteLine("Error alternativet finns inte");
@@ -358,6 +326,14 @@ namespace SchoolApp
 
             Console.WriteLine("Personalen har blivit tillagd");
 
+        }
+        private static void SchoolInfo(SchoolDBContext context)
+        {
+            var deparmentInfo = context.Staff.ToList();
+            Console.WriteLine("Allämn skol info");
+            Console.WriteLine("1. Avdelningar och deras lärare");
+            Console.WriteLine("2. Elev info" );
+            Console.WriteLine("3. Aktiva kurser" );
         }
 
     }
