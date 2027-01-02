@@ -8,9 +8,7 @@ namespace SchoolApp
     {
         static void Main(string[] args)
         {
-           
-
-            Console.WriteLine("Welcome to the school!");
+            Console.WriteLine("Welcome to the School!");
             Console.WriteLine("Choose one of the options from the list");
             bool isRunning = true;
             while (isRunning)
@@ -18,13 +16,8 @@ namespace SchoolApp
                 using SchoolDBContext context = new SchoolDBContext();
 
                 Console.WriteLine("1. Student Menu");
-                Console.WriteLine("2. Add new students");
-                Console.WriteLine("3. View classes");
-                Console.WriteLine("4. View courses");
-                Console.WriteLine("5. View all staff");
-                Console.WriteLine("6. Add new staff");
-                Console.WriteLine("7. Show department info");
-                Console.WriteLine("8. Exit");
+                Console.WriteLine("2. Staff and Info Menu");
+                Console.WriteLine("3. Exit");
                 Console.WriteLine();
                 Console.Write("Enter a number and press Enter: ");
 
@@ -36,24 +29,9 @@ namespace SchoolApp
                         StudentManager.StudentMenu(context);
                         break;
                     case "2":
-                       StudentManager.AddStudents(context);
+                       SchoolManager.StaffAndInfoMenu(context);
                         break;
                     case "3":
-                        SchoolManager.ShowClasses(context);
-                        break;
-                    case "4":
-                        SchoolManager.ShowCourses(context);
-                        break;
-                    case "5":
-                       SchoolManager.ShowStaff(context);
-                        break;
-                    case "6":
-                       SchoolManager.AddStaff(context);
-                        break;
-                    case "7":
-                        SchoolManager.DepartmentInfo(context);
-                        break;
-                    case "8":
                         Console.WriteLine("Goodbye, thank you for your time!");
                         isRunning = false;
                         break;
