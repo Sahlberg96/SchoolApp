@@ -167,18 +167,18 @@ namespace SchoolApp
                 return;
             }
 
-            Console.Write("Personal number (YYYYMMDDXXXX): ");
+            Console.Write("Personal number (YYYYMMDD): ");
             newStudent.PersonalNumber = Console.ReadLine();
 
             if (string.IsNullOrWhiteSpace(newStudent.PersonalNumber) ||
-                newStudent.PersonalNumber.Length != 12 ||
+                newStudent.PersonalNumber.Length != 8 ||
                 !newStudent.PersonalNumber.All(char.IsDigit))
             {
                 Console.WriteLine("Invalid input");
                 return;
             }
 
-            Console.Write("Class: ");
+            Console.Write("Class ID: ");
             if (int.TryParse(Console.ReadLine(), out int classId))
             {
                 if (context.Classes.Any(c => c.Id == classId))
@@ -196,10 +196,50 @@ namespace SchoolApp
                 Console.WriteLine("That is not a valid class ID number");
             }
 
+            var chooseCourse = context.Courses.Where(c => c.IsActive).ToList();
+            Console.WriteLine("Press the Course ID number the student will take ");
 
-            context.Add(newStudent);
+            foreach (var course in chooseCourse)
+            {
+                Console.WriteLine($"{course.Id} = {course.CourseName}");
+            }
+
+            Console.Write("Press number then enter: ");
+            if (!int.TryParse(Console.ReadLine(), out int courseId))
+            {
+                Console.WriteLine("That course does not exsist");
+                return;
+            }
+
+            var selectedCourse = chooseCourse.FirstOrDefault(c => c.Id == courseId);
+
+            if (selectedCourse == null)
+            {
+                Console.WriteLine("Course does not exsist");
+                return;
+            }
+
+            var courseStatus = context.CourseStatuses.FirstOrDefault(s => s.StatusName == "Ongoing");
+
+            if (courseStatus == null)
+            {
+                Console.WriteLine("Invalid option");
+                return;
+            }
+
+            context.Students.Add(newStudent);
             context.SaveChanges();
 
+            var newRegistration = new CourseRegistration
+            {
+                StudentId = newStudent.Id,
+                CourseId = selectedCourse.Id,
+                RegistrationDate = DateOnly.FromDateTime(DateTime.Today),
+                StatusId = courseStatus.Id
+            };
+
+            context.CourseRegistrations.Add(newRegistration);
+            context.SaveChanges();
             Console.WriteLine("The student has been added");
         }
 
