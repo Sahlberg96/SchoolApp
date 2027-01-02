@@ -15,6 +15,7 @@ namespace SchoolApp
             Console.WriteLine("1. View students in class NET26");
             Console.WriteLine("2. View students in class NET25");
             Console.WriteLine("3. Search manually");
+            
 
             var studentClasses = context.Students.Include(s => s.Class).ToList();
             var input = Console.ReadLine();
@@ -65,7 +66,6 @@ namespace SchoolApp
             Console.WriteLine("2. View all teachers");
             Console.WriteLine("3. View all administrators");
             Console.WriteLine("4. Our principal");
-            Console.WriteLine("5. Department information");
 
 
             var input = Console.ReadLine();
@@ -82,9 +82,6 @@ namespace SchoolApp
                     break;
                 case "4":
                     staffList = staffList.Where(p => p.PositionId == 2).ToList();
-                    break;
-                case "5":
-                    staffList = staffList.Where(p => p.PositionId == 1).ToList();
                     break;
                 default:
                     Console.WriteLine("Error: that option does not exist");
@@ -147,6 +144,52 @@ namespace SchoolApp
 
             Console.WriteLine("The staff member has been added");
 
+        }
+
+        public static void DepartmentInfo(SchoolDBContext context)
+        {
+            var departments = context.Departments.Include(s => s.Staff).ToList();
+
+            foreach (var department in departments)
+            {
+                Console.WriteLine($"Department: {department.DepartmentName} Number of Employed : {department.Staff.Count}");
+            }
+            Console.WriteLine();
+            Console.WriteLine("Press Enter to continue");
+            Console.ReadLine();
+        }
+
+        internal static void ShowCourses(SchoolDBContext context)
+        {
+            var courses = context.Courses.ToList();
+
+            Console.WriteLine("Courses Menu");
+            Console.WriteLine("1. Show all courses");
+            Console.WriteLine("2. Show all active courses");
+
+            string input = Console.ReadLine();
+
+            switch (input)
+            {
+                case "1":
+                    break;
+                case "2":
+                    courses = courses.Where(c => c.IsActive).ToList();
+                    break;
+                default:
+                    Console.WriteLine("Error: that option does not exist");
+                    break;
+
+            }
+
+            foreach (var course in courses)
+            {
+                Console.WriteLine($"Course: {course.CourseName}");
+                Console.WriteLine();
+            }
+            Console.WriteLine();
+            Console.WriteLine("Press Enter to continue");
+            Console.ReadLine();
         }
     }
 }

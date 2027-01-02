@@ -9,9 +9,41 @@ namespace SchoolApp
 {
     internal class StudentManager
     {
+        
+        public static void StudentMenu(SchoolDBContext context)
+        {
+            Console.WriteLine("Student Menu");
+            Console.WriteLine("1. View all students");
+            Console.WriteLine("2. Add new students");
+            Console.WriteLine("3. Add grade to a student");
+
+            string input = Console.ReadLine();
+            switch (input)
+            {
+                case "1":
+                    ShowStudents(context);
+                    break;
+                case "2":
+                    AddStudents(context);
+                    break;
+                case "3":
+                    AddGrade(context);
+                    break;
+                default:
+                    Console.WriteLine("Error: that option does not exist");
+                    return;
+            }
+        }
         public static void ShowStudents(SchoolDBContext context)
         {
-            var students = context.Students.Include(s => s.CourseRegistrations).ThenInclude(c => c.Course).Include(s => s.CourseRegistrations).ThenInclude(c => c.Status).ToList();
+            var students = context.Students.Include(s => s.Class)
+                .Include(s => s.CourseRegistrations)
+                .ThenInclude(c => c.Course)
+                .Include(s => s.CourseRegistrations)
+                .ThenInclude(c => c.Status)
+                .Include(s => s.Grades)
+                .ThenInclude(g => g.GradeNavigation)
+                .ToList();
 
             Console.WriteLine("Student Menu");
             Console.WriteLine("1. Sort by first name");
@@ -91,9 +123,21 @@ namespace SchoolApp
 
                     Console.WriteLine($"Course: {course.Course.CourseName}");
                     Console.WriteLine($"Status: {course.Status.StatusName}");
-                }
 
-               
+                    var grade = student.Grades
+                        .FirstOrDefault(g => g.CourseId == course.CourseId);
+
+                    if (grade?.GradeNavigation != null)
+                    {
+                        Console.WriteLine($"Grade: {grade.GradeNavigation.GradeName}");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Grade: Not graded yet");
+                    }
+                }
+                Console.WriteLine();
+
             }
             Console.WriteLine();
             Console.WriteLine("Press Enter to continue");
@@ -157,6 +201,98 @@ namespace SchoolApp
             context.SaveChanges();
 
             Console.WriteLine("The student has been added");
+        }
+
+        public static void AddGrade(SchoolDBContext context)
+        {
+            try
+            {
+                Console.Write("Enter student ID: ");
+                if (!int.TryParse(Console.ReadLine(), out int studentId))
+                {
+                    Console.WriteLine("Invalid option only use numbers");
+                    return;
+                }
+
+                Console.Write("Enter course ID: ");
+                if (!int.TryParse(Console.ReadLine(), out int courseId))
+                {
+                    Console.WriteLine("Invalid option only use numbers");
+                    return;
+                }
+
+                Console.Write("Enter teacher ID: ");
+                if (!int.TryParse(Console.ReadLine(), out int teacherId))
+                {
+                    Console.WriteLine("Invalid option only use numbers");
+                    return;
+                }
+
+                Console.Write("Enter grade (A-F)");
+                string gradeInput = Console.ReadLine().ToUpper() ?? "";
+
+                Console.Write("Enter grade date (YYYY-MM-DD): ");
+
+                if (!DateOnly.TryParse(Console.ReadLine(), out DateOnly gradeDate))
+                {
+                    Console.WriteLine("Invalid date! Use YYYY-MM-DD.");
+                    return;
+                }
+
+                var student = context.Students.FirstOrDefault(s => s.Id == studentId);
+
+                if (student == null)
+                {
+                    Console.WriteLine("Student does not exsist");
+                    return;
+                }
+
+                var course = context.Courses.FirstOrDefault(c => c.Id == courseId);
+
+                if (course == null)
+                {
+                    Console.WriteLine("Course does not exsist");
+                    return;
+                }
+
+                var teacher = context.Staff.FirstOrDefault(s => s.Id == teacherId);
+
+                if (teacher == null)
+                {
+                    Console.WriteLine("Teacher does not exsist");
+                    return;
+                }
+
+                var grade = context.GradeTypes.FirstOrDefault(g => g.GradeName == gradeInput);
+
+                if (grade == null)
+                {
+                    Console.WriteLine("Invalid Grade, grades are from A-F");
+                    return;
+                }
+
+                var newGrade = new Grade
+                {
+                    StudentId = studentId,
+                    CourseId = courseId,
+                    TeacherId = teacherId,
+                    GradeId = grade.Id,
+                    GradeDate = gradeDate
+
+                };
+
+                context.Add(newGrade);
+                context.SaveChanges();
+
+                Console.WriteLine("Grade has been added!");
+                Console.WriteLine();
+                Console.WriteLine("Press Enter to continue");
+                Console.ReadLine();
+            }
+            catch(Exception exception)
+            {
+                Console.WriteLine($"Error! {exception.Message}");
+            }
         }
     }
 }   

@@ -17,12 +17,14 @@ namespace SchoolApp
             {
                 using SchoolDBContext context = new SchoolDBContext();
 
-                Console.WriteLine("1. View all students");
+                Console.WriteLine("1. Student Menu");
                 Console.WriteLine("2. Add new students");
                 Console.WriteLine("3. View classes");
-                Console.WriteLine("4. View all staff");
-                Console.WriteLine("5. Add new staff");
-                Console.WriteLine("6. Exit");
+                Console.WriteLine("4. View courses");
+                Console.WriteLine("5. View all staff");
+                Console.WriteLine("6. Add new staff");
+                Console.WriteLine("7. Show department info");
+                Console.WriteLine("8. Exit");
                 Console.WriteLine();
                 Console.Write("Enter a number and press Enter: ");
 
@@ -31,7 +33,7 @@ namespace SchoolApp
                 switch (input)
                 {
                     case "1":
-                        StudentManager.ShowStudents(context);
+                        StudentManager.StudentMenu(context);
                         break;
                     case "2":
                        StudentManager.AddStudents(context);
@@ -40,12 +42,18 @@ namespace SchoolApp
                         SchoolManager.ShowClasses(context);
                         break;
                     case "4":
-                       SchoolManager.ShowStaff(context);
+                        SchoolManager.ShowCourses(context);
                         break;
                     case "5":
-                       SchoolManager.AddStaff(context);
+                       SchoolManager.ShowStaff(context);
                         break;
                     case "6":
+                       SchoolManager.AddStaff(context);
+                        break;
+                    case "7":
+                        SchoolManager.DepartmentInfo(context);
+                        break;
+                    case "8":
                         Console.WriteLine("Goodbye, thank you for your time!");
                         isRunning = false;
                         break;
