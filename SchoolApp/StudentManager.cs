@@ -322,6 +322,8 @@ namespace SchoolApp
                 };
 
                 context.Add(newGrade);
+                course.IsActive = false;
+
                 context.SaveChanges();
 
                 Console.WriteLine("Grade has been added!");
