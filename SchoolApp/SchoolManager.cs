@@ -9,6 +9,38 @@ namespace SchoolApp
 {
     internal class SchoolManager
     {
+        public static void StaffAndInfoMenu(SchoolDBContext context)
+        {
+            Console.WriteLine("1. View Classes");
+            Console.WriteLine("2. View Courses");
+            Console.WriteLine("3. View all Staff");
+            Console.WriteLine("4. Add new Staff");
+            Console.WriteLine("5. Department info");
+
+            string input = Console.ReadLine();
+            switch (input)
+            {
+                case "1":
+                    ShowClasses(context);
+                    break;
+                case "2":
+                    ShowCourses(context);
+                    break;
+                case "3":
+                    ShowStaff(context);
+                    break;
+                case "4":
+                    AddStaff(context);
+                    break;
+                case "5":
+                    DepartmentInfo(context);
+                    break;
+                default:
+                    Console.WriteLine("Error: that option does not exist");
+                    return;
+            }
+        }
+
         public static void ShowClasses(SchoolDBContext context)
         {
             Console.WriteLine("Class Menu");
